@@ -16,5 +16,10 @@ export default antfu({
     '**/*-min.js',
     '**/*.bundle.js',
   ],
+  // This is a CLI tool; writing to stdout/stderr is its primary job.
+  rules: {
+    'no-console': 'off',
+    'node/prefer-global/process': 'off',
+  },
   isInEditor: true,
 })

@@ -1,11 +1,15 @@
+# Only `bin/` is published (per package.json "files"). This file is kept to
+# make sure editor/CI scratch files never slip into the published tarball.
 .history
-.babelrc
 .vscode
+.git
+.gitignore
 .editorconfig
 .eslintignore
 .eslintrc.js
+eslint.config.js
 .prettierrc.js
-CHANGELOG.md
-main.ts
-rollup.config.js
 tsconfig.json
+rollup.config.ts
+src
+node_modules
