@@ -1,0 +1,21 @@
+# killport-cli
+
+Kill processes based on the port
+
+This project is created by [create-typescript-cli](https://github.com/backrunner/create-typescript-cli).
+
+## Usage
+
+To build this project, you can run the following command:
+
+```
+npm run build
+```
+
+Also, you can use `npm run watch` to start a file changes watcher.
+
+All the changes you made will immediately trigger compilation and take effect on the generated cli tool bundle.
+
+## License
+
+MIT

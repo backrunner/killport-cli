@@ -1,0 +1,45 @@
+{
+  "name": "killport-cli",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Kill processes based on the port",
+  "author": "BackRunner",
+  "license": "MIT",
+  "main": "./bin/cli.cjs",
+  "module": "./bin/cli.mjs",
+  "bin": {
+    "killport": "./bin/cli.js"
+  },
+  "files": [
+    "bin"
+  ],
+  "scripts": {
+    "build": "rollup -c rollup.config.ts --configPlugin typescript",
+    "watch": "rollup -c rollup.config.ts --configPlugin typescript --watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:inspect": "npx @eslint/config-inspector"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.2",
+    "inquirer": "^12.11.1"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^5.4.1",
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-typescript": "^7.28.5",
+    "@rollup/plugin-babel": "^6.1.0",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@types/inquirer": "^8.2.12",
+    "eslint": "^9.39.1",
+    "eslint-plugin-format": "^1.0.2",
+    "prettier": "^3.6.2",
+    "rollup": "^4.53.3",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3"
+  }
+}
