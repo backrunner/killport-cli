@@ -33,9 +33,9 @@ with a fast flag.
 ### From npm
 
 ```sh
-pnpm add -g killport-cli
+pnpm add -g @backrunner/killport
 # or
-npm i -g killport-cli
+npm i -g @backrunner/killport
 ```
 
 ### From source

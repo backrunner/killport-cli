@@ -1,5 +1,5 @@
 {
-  "name": "killport-cli",
+  "name": "@backrunner/killport",
   "type": "module",
   "version": "0.1.0",
   "description": "Kill processes based on the port",
