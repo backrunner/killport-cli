@@ -30,12 +30,10 @@ with a fast flag.
 
 ## Install
 
-### From npm
+### From registry
 
 ```sh
 pnpm add -g @backrunner/killport
-# or
-npm i -g @backrunner/killport
 ```
 
 ### From source

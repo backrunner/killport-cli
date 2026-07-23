@@ -2,6 +2,7 @@
   "name": "@backrunner/killport",
   "type": "module",
   "version": "0.1.0",
+  "packageManager": "pnpm@11.10.0",
   "description": "Kill processes based on the port",
   "author": "BackRunner",
   "license": "MIT",
@@ -20,7 +21,7 @@
     "watch": "rollup -c rollup.config.ts --configPlugin typescript --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "lint:inspect": "npx @eslint/config-inspector"
+    "lint:inspect": "pnpm dlx @eslint/config-inspector"
   },
   "dependencies": {
     "@inquirer/prompts": "^8.5.2",
