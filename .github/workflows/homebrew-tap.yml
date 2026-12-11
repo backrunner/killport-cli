@@ -1,0 +1,89 @@
+name: Update Homebrew Tap
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Published npm version (leave empty for latest)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  update-homebrew-tap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Formula/killport.rb
+        id: formula
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${INPUT_VERSION:-${RELEASE_TAG#v}}"
+          if [ -z "$VERSION" ]; then
+            VERSION="$(curl -fsSL https://registry.npmjs.org/@backrunner/killport/latest | jq -r '.version')"
+          fi
+          TARBALL_URL="https://registry.npmjs.org/@backrunner/killport/-/killport-${VERSION}.tgz"
+          curl -fsSL "$TARBALL_URL" -o package.tgz
+          TARBALL_SHA="$(sha256sum package.tgz | awk '{print $1}')"
+          mkdir -p Formula
+          cat <<EOF > Formula/killport.rb
+          # frozen_string_literal: true
+
+          class Killport < Formula
+            desc "Kill processes listening on a port with an interactive TUI"
+            homepage "https://github.com/backrunner/killport-cli"
+            url "${TARBALL_URL}"
+            sha256 "${TARBALL_SHA}"
+            license "MIT"
+
+            depends_on "node"
+
+            def install
+              system "npm", "install", *std_npm_args
+              bin.install_symlink libexec.glob("bin/*")
+            end
+
+            test do
+              assert_match version.to_s, shell_output("#{bin}/killport --version")
+            end
+          end
+          EOF
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homebrew-formula
+          path: Formula/killport.rb
+
+      - name: Push Formula/killport.rb to personal Homebrew tap
+        env:
+          TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          TAP_REPO: ${{ vars.HOMEBREW_TAP_REPO || 'backrunner/homebrew-tap' }}
+          VERSION: ${{ steps.formula.outputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TAP_TOKEN" ]; then
+            echo "::warning title=Homebrew tap push skipped::Set HOMEBREW_TAP_TOKEN secret (PAT with contents:write on ${TAP_REPO}) to auto-update Formula/killport.rb."
+            exit 0
+          fi
+          git clone "https://x-access-token:${TAP_TOKEN}@github.com/${TAP_REPO}.git" tap-repo
+          mkdir -p tap-repo/Formula
+          cp Formula/killport.rb tap-repo/Formula/killport.rb
+          cd tap-repo
+          if git diff --quiet -- Formula/killport.rb && [ -z "$(git ls-files --others --exclude-standard Formula/killport.rb)" ]; then
+            echo "Homebrew formula in ${TAP_REPO} is already up to date."
+            exit 0
+          fi
+          git config user.name "BackRunner"
+          git config user.email "dev@backrunner.top"
+          git config commit.gpgsign false
+          git add Formula/killport.rb
+          git commit -m "chore(killport): update formula to v${VERSION}"
+          git push origin HEAD
